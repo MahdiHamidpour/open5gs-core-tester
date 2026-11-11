@@ -1,0 +1,3 @@
+{"transport":"tcp","amfAddr":"127.0.0.5","mmeAddr":"127.0.0.5","localAddr":"127.0.0.1","pingTarget":"10.45.0.1","timeoutMs":3000,
+ "subscribers":[{"imsi":"999700000000001","k":"465B5CE8B199B49FAA5F0A2EE238A6BC","opc":"E8ED289DEBA952E4283B54E88E6183CA","amf":"8000","imeisv":"4370816125816151","enabled":true},
+ {"imsi":"999700000000002","k":"465B5CE8B199B49FAA5F0A2EE238A6BC","opc":"E8ED289DEBA952E4283B54E88E6183CA","amf":"8000","imeisv":"4370816125816152","enabled":true}]}

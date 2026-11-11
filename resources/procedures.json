@@ -1,0 +1,2352 @@
+[
+ {
+  "id": "emm",
+  "cat": "LTE",
+  "title": "NAS EMM (EPS Mobility Management)",
+  "iface": "UE ↔ MME (روی S1-MME)",
+  "spec": "TS 24.301 §5",
+  "o5gs": "open5gs-mmed",
+  "items": [
+   [
+    "EPS Attach",
+    "Attach Request / Accept / Complete / Reject",
+    "ثبت UE در شبکه و ساخت Default Bearer؛ شامل Combined EPS/IMSI Attach و Emergency Attach"
+   ],
+   [
+    "Detach (UE-initiated)",
+    "Detach Request / Accept",
+    "جدا شدن عادی یا Switch-off"
+   ],
+   [
+    "Detach (Network-initiated)",
+    "Detach Request (MME) / Detach Accept",
+    "Re-attach required / IMSI detach / HSS-initiated"
+   ],
+   [
+    "Tracking Area Update",
+    "TAU Request / Accept / Complete / Reject",
+    "Normal، Periodic، Combined TA/LA؛ با یا بدون تغییر SGW/MME"
+   ],
+   [
+    "Service Request",
+    "Service Request / Service Reject",
+    "برگشت از ECM-IDLE به CONNECTED"
+   ],
+   [
+    "Extended Service Request",
+    "Extended Service Request",
+    "CS Fallback (MO/MT) و Packet Services"
+   ],
+   [
+    "Paging",
+    "S1AP Paging → Service Request",
+    "Paging با S-TMSI یا IMSI"
+   ],
+   [
+    "Authentication (EPS-AKA)",
+    "Authentication Request / Response / Reject / Failure",
+    "شامل Sync Failure (AUTS) و MAC Failure"
+   ],
+   [
+    "Security Mode Control",
+    "Security Mode Command / Complete / Reject",
+    "انتخاب الگوریتم EEA/EIA"
+   ],
+   [
+    "Identification",
+    "Identity Request / Response",
+    "درخواست IMSI/IMEI/IMEISV"
+   ],
+   [
+    "GUTI Reallocation",
+    "GUTI Reallocation Command / Complete",
+    ""
+   ],
+   [
+    "EMM Information",
+    "EMM Information",
+    "ارسال نام شبکه و زمان"
+   ],
+   [
+    "EMM Status",
+    "EMM Status",
+    "گزارش خطای پروتکلی"
+   ],
+   [
+    "NAS Transport (SMS over SGs)",
+    "Uplink / Downlink NAS Transport",
+    "حمل SMS"
+   ],
+   [
+    "Generic NAS Transport",
+    "Uplink / Downlink Generic NAS Transport",
+    "LPP، LCS و …"
+   ],
+   [
+    "Control Plane Service Request",
+    "Control Plane Service Request",
+    "CIoT EPS Optimization"
+   ],
+   [
+    "CS Service Notification",
+    "CS Service Notification",
+    "اطلاع CS Paging به UE در حالت Connected"
+   ]
+  ]
+ },
+ {
+  "id": "esm",
+  "cat": "LTE",
+  "title": "NAS ESM (EPS Session Management)",
+  "iface": "UE ↔ MME",
+  "spec": "TS 24.301 §6",
+  "o5gs": "open5gs-mmed (+ sgwc/smf برای Bearer)",
+  "items": [
+   [
+    "PDN Connectivity",
+    "PDN Connectivity Request / Reject",
+    "درخواست PDN اضافه یا همراه Attach"
+   ],
+   [
+    "PDN Disconnect",
+    "PDN Disconnect Request / Reject",
+    ""
+   ],
+   [
+    "Default EPS Bearer Context Activation",
+    "Activate Default EPS Bearer Context Request / Accept / Reject",
+    ""
+   ],
+   [
+    "Dedicated EPS Bearer Context Activation",
+    "Activate Dedicated EPS Bearer Context Request / Accept / Reject",
+    "مثلاً برای VoLTE با QCI=1"
+   ],
+   [
+    "EPS Bearer Context Modification",
+    "Modify EPS Bearer Context Request / Accept / Reject",
+    "تغییر QoS یا TFT"
+   ],
+   [
+    "EPS Bearer Context Deactivation",
+    "Deactivate EPS Bearer Context Request / Accept",
+    ""
+   ],
+   [
+    "UE Requested Bearer Resource Allocation",
+    "Bearer Resource Allocation Request / Reject",
+    ""
+   ],
+   [
+    "UE Requested Bearer Resource Modification",
+    "Bearer Resource Modification Request / Reject",
+    ""
+   ],
+   [
+    "ESM Information Request",
+    "ESM Information Request / Response",
+    "گرفتن APN و PCO بعد از Security"
+   ],
+   [
+    "ESM Status",
+    "ESM Status",
+    ""
+   ],
+   [
+    "ESM Notification",
+    "Notification",
+    "مثلاً SRVCC/HO Cancelled"
+   ],
+   [
+    "ESM Data Transport",
+    "ESM Data Transport",
+    "داده در Control Plane (CIoT)"
+   ]
+  ]
+ },
+ {
+  "id": "s1ap",
+  "cat": "LTE",
+  "title": "S1AP",
+  "iface": "eNB ↔ MME (S1-MME، روی SCTP)",
+  "spec": "TS 36.413",
+  "o5gs": "open5gs-mmed",
+  "items": [
+   [
+    "S1 Setup",
+    "S1 Setup Request / Response / Failure",
+    "اولین Procedure بعد از SCTP"
+   ],
+   [
+    "Reset",
+    "Reset / Reset Acknowledge",
+    "کامل یا جزئی"
+   ],
+   [
+    "Error Indication",
+    "Error Indication",
+    ""
+   ],
+   [
+    "eNB Configuration Update",
+    "eNB Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "MME Configuration Update",
+    "MME Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "Overload Start / Stop",
+    "Overload Start / Overload Stop",
+    ""
+   ],
+   [
+    "Initial UE Message",
+    "Initial UE Message",
+    "اولین پیام NAS از UE"
+   ],
+   [
+    "Uplink / Downlink NAS Transport",
+    "Uplink NAS Transport / Downlink NAS Transport",
+    ""
+   ],
+   [
+    "NAS Non Delivery Indication",
+    "NAS Non Delivery Indication",
+    ""
+   ],
+   [
+    "Reroute NAS Request",
+    "Reroute NAS Request",
+    "DCN / MME Pool"
+   ],
+   [
+    "Initial Context Setup",
+    "Initial Context Setup Request / Response / Failure",
+    "ساخت Context و E-RABها"
+   ],
+   [
+    "UE Context Release",
+    "UE Context Release Request / Command / Complete",
+    "S1 Release"
+   ],
+   [
+    "UE Context Modification",
+    "UE Context Modification Request / Response / Failure",
+    ""
+   ],
+   [
+    "UE Context Suspend / Resume",
+    "UE Context Suspend / Resume Request / Response",
+    "User Plane CIoT"
+   ],
+   [
+    "UE Capability Info Indication",
+    "UE Capability Info Indication",
+    ""
+   ],
+   [
+    "UE Radio Capability Match",
+    "UE Radio Capability Match Request / Response",
+    "پشتیبانی Voice"
+   ],
+   [
+    "E-RAB Setup",
+    "E-RAB Setup Request / Response",
+    "Dedicated Bearer"
+   ],
+   [
+    "E-RAB Modify",
+    "E-RAB Modify Request / Response",
+    ""
+   ],
+   [
+    "E-RAB Release",
+    "E-RAB Release Command / Response",
+    ""
+   ],
+   [
+    "E-RAB Release Indication",
+    "E-RAB Release Indication",
+    ""
+   ],
+   [
+    "E-RAB Modification Indication",
+    "E-RAB Modification Indication / Confirm",
+    "EN-DC (NSA) – تغییر مسیر به gNB"
+   ],
+   [
+    "Handover Preparation",
+    "Handover Required / Handover Command / Preparation Failure",
+    "S1 Handover، سمت eNB مبدأ"
+   ],
+   [
+    "Handover Resource Allocation",
+    "Handover Request / Request Ack / Failure",
+    "سمت eNB مقصد"
+   ],
+   [
+    "Handover Notification",
+    "Handover Notify",
+    ""
+   ],
+   [
+    "Path Switch Request",
+    "Path Switch Request / Ack / Failure",
+    "بعد از X2 Handover"
+   ],
+   [
+    "Handover Cancel",
+    "Handover Cancel / Cancel Ack",
+    ""
+   ],
+   [
+    "eNB / MME Status Transfer",
+    "eNB Status Transfer / MME Status Transfer",
+    "انتقال PDCP SN"
+   ],
+   [
+    "Paging",
+    "Paging",
+    ""
+   ],
+   [
+    "Location Reporting",
+    "Location Reporting Control / Location Report / Failure Indication",
+    ""
+   ],
+   [
+    "Trace",
+    "Trace Start / Trace Failure Indication / Deactivate Trace / Cell Traffic Trace",
+    ""
+   ],
+   [
+    "Write-Replace Warning",
+    "Write-Replace Warning Request / Response",
+    "PWS: ETWS / CMAS"
+   ],
+   [
+    "Kill",
+    "Kill Request / Response",
+    "لغو پیام هشدار"
+   ],
+   [
+    "PWS Restart / Failure Indication",
+    "PWS Restart Indication / PWS Failure Indication",
+    ""
+   ],
+   [
+    "Direct Information Transfer",
+    "eNB / MME Direct Information Transfer",
+    "RIM"
+   ],
+   [
+    "Configuration Transfer",
+    "eNB / MME Configuration Transfer",
+    "SON، تبادل آدرس X2"
+   ],
+   [
+    "LPPa Transport",
+    "UE / Non-UE Associated LPPa Transport (UL/DL)",
+    "موقعیت‌یابی"
+   ],
+   [
+    "Connection Establishment Indication",
+    "Connection Establishment Indication",
+    ""
+   ],
+   [
+    "Retrieve UE Information",
+    "Retrieve UE Information / UE Information Transfer",
+    ""
+   ],
+   [
+    "Secondary RAT Data Usage Report",
+    "Secondary RAT Data Usage Report",
+    "EN-DC"
+   ]
+  ]
+ },
+ {
+  "id": "x2ap",
+  "cat": "LTE",
+  "title": "X2AP",
+  "iface": "eNB ↔ eNB (و eNB ↔ en-gNB در NSA)",
+  "spec": "TS 36.423",
+  "o5gs": "مستقیم درگیر نیست؛ اثر آن در Core از طریق Path Switch و E-RAB Modification Indication دیده می‌شود",
+  "items": [
+   [
+    "X2 Setup",
+    "X2 Setup Request / Response / Failure",
+    ""
+   ],
+   [
+    "eNB Configuration Update",
+    "eNB Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "Handover Preparation",
+    "Handover Request / Request Ack / Preparation Failure",
+    ""
+   ],
+   [
+    "SN Status Transfer",
+    "SN Status Transfer",
+    ""
+   ],
+   [
+    "UE Context Release",
+    "UE Context Release",
+    ""
+   ],
+   [
+    "Handover Cancel",
+    "Handover Cancel",
+    ""
+   ],
+   [
+    "Load Indication / Resource Status Reporting",
+    "Load Information / Resource Status Request / Update",
+    ""
+   ],
+   [
+    "Reset / Error Indication",
+    "Reset Request / Response / Error Indication",
+    ""
+   ],
+   [
+    "EN-DC X2 Setup",
+    "EN-DC X2 Setup Request / Response",
+    "Option 3x"
+   ],
+   [
+    "SgNB Addition",
+    "SgNB Addition Request / Ack / Reconfiguration Complete",
+    "اضافه کردن gNB ثانویه"
+   ],
+   [
+    "SgNB Modification",
+    "SgNB Modification Request / Required / Confirm",
+    ""
+   ],
+   [
+    "SgNB Release",
+    "SgNB Release Request / Required / Confirm",
+    ""
+   ],
+   [
+    "SgNB Change",
+    "SgNB Change Required / Confirm",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s11",
+  "cat": "LTE",
+  "title": "GTPv2-C روی S11 و S5/S8",
+  "iface": "MME ↔ SGW-C (S11) ، SGW-C ↔ PGW-C/SMF (S5/S8)",
+  "spec": "TS 29.274",
+  "o5gs": "open5gs-mmed ↔ open5gs-sgwcd ↔ open5gs-smfd (در Open5GS نقش PGW-C را SMF دارد)",
+  "items": [
+   [
+    "Echo",
+    "Echo Request / Response",
+    "Path management"
+   ],
+   [
+    "Version Not Supported",
+    "Version Not Supported Indication",
+    ""
+   ],
+   [
+    "Create Session",
+    "Create Session Request / Response",
+    "Attach و PDN Connectivity"
+   ],
+   [
+    "Modify Bearer",
+    "Modify Bearer Request / Response",
+    "بعد از Initial Context Setup، TAU و Handover"
+   ],
+   [
+    "Delete Session",
+    "Delete Session Request / Response",
+    "Detach و PDN Disconnect"
+   ],
+   [
+    "Create Bearer",
+    "Create Bearer Request / Response",
+    "Dedicated Bearer از سمت شبکه (PCRF)"
+   ],
+   [
+    "Update Bearer",
+    "Update Bearer Request / Response",
+    ""
+   ],
+   [
+    "Delete Bearer",
+    "Delete Bearer Request / Response",
+    ""
+   ],
+   [
+    "Bearer Resource Command",
+    "Bearer Resource Command / Failure Indication",
+    "درخواست Bearer از سمت UE"
+   ],
+   [
+    "Modify Bearer Command",
+    "Modify Bearer Command / Failure Indication",
+    "HSS-initiated QoS change"
+   ],
+   [
+    "Delete Bearer Command",
+    "Delete Bearer Command / Failure Indication",
+    ""
+   ],
+   [
+    "Release Access Bearers",
+    "Release Access Bearers Request / Response",
+    "S1 Release (رفتن به Idle)"
+   ],
+   [
+    "Downlink Data Notification",
+    "Downlink Data Notification / Ack / Failure Indication",
+    "شروع Paging"
+   ],
+   [
+    "Modify Access Bearers",
+    "Modify Access Bearers Request / Response",
+    ""
+   ],
+   [
+    "Indirect Data Forwarding Tunnel",
+    "Create / Delete Indirect Data Forwarding Tunnel Request / Response",
+    "S1 Handover"
+   ],
+   [
+    "Change Notification",
+    "Change Notification Request / Response",
+    "گزارش مکان به PGW"
+   ],
+   [
+    "Suspend / Resume",
+    "Suspend Notification / Resume Notification (+ Ack)",
+    "CSFB بدون DTM"
+   ],
+   [
+    "Stop Paging Indication",
+    "Stop Paging Indication",
+    ""
+   ],
+   [
+    "PGW Restart Notification",
+    "PGW Restart Notification / Ack",
+    ""
+   ],
+   [
+    "PGW Downlink Triggering",
+    "PGW Downlink Triggering Notification / Ack",
+    ""
+   ],
+   [
+    "Trace Session",
+    "Trace Session Activation / Deactivation",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s10",
+  "cat": "LTE",
+  "title": "GTPv2-C روی S10 و S3",
+  "iface": "MME ↔ MME (S10) ، MME ↔ SGSN (S3)",
+  "spec": "TS 29.274",
+  "o5gs": "open5gs-mmed (حالت Inter-MME)",
+  "items": [
+   [
+    "Identification",
+    "Identification Request / Response",
+    ""
+   ],
+   [
+    "Context Transfer",
+    "Context Request / Response / Acknowledge",
+    "TAU با تغییر MME"
+   ],
+   [
+    "Forward Relocation",
+    "Forward Relocation Request / Response",
+    "S1 HO با تغییر MME"
+   ],
+   [
+    "Forward Relocation Complete",
+    "Forward Relocation Complete Notification / Ack",
+    ""
+   ],
+   [
+    "Forward Access Context",
+    "Forward Access Context Notification / Ack",
+    ""
+   ],
+   [
+    "Relocation Cancel",
+    "Relocation Cancel Request / Response",
+    ""
+   ],
+   [
+    "Configuration Transfer Tunnel",
+    "Configuration Transfer Tunnel",
+    ""
+   ],
+   [
+    "Detach Notification",
+    "Detach Notification / Ack",
+    "ISR"
+   ],
+   [
+    "UE Activity / Alert",
+    "Alert MME Notification / UE Activity Notification (+ Ack)",
+    ""
+   ],
+   [
+    "ISR Status",
+    "ISR Status Indication",
+    ""
+   ],
+   [
+    "Context Release",
+    "Release Indication",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s6a",
+  "cat": "LTE",
+  "title": "Diameter S6a / S6d",
+  "iface": "MME ↔ HSS",
+  "spec": "TS 29.272",
+  "o5gs": "open5gs-mmed ↔ open5gs-hssd (MongoDB)",
+  "items": [
+   [
+    "Authentication Information",
+    "AIR / AIA",
+    "گرفتن Authentication Vector؛ همچنین Resync"
+   ],
+   [
+    "Update Location",
+    "ULR / ULA",
+    "ثبت MME و دریافت Subscription"
+   ],
+   [
+    "Cancel Location",
+    "CLR / CLA",
+    "تغییر MME یا حذف مشترک"
+   ],
+   [
+    "Insert Subscriber Data",
+    "IDR / IDA",
+    "تغییر Subscription از سمت HSS"
+   ],
+   [
+    "Delete Subscriber Data",
+    "DSR / DSA",
+    ""
+   ],
+   [
+    "Purge UE",
+    "PUR / PUA",
+    ""
+   ],
+   [
+    "Reset",
+    "RSR / RSA",
+    "بعد از Restart شدن HSS"
+   ],
+   [
+    "Notify",
+    "NOR / NOA",
+    "مثلاً اطلاع PGW Identity"
+   ]
+  ]
+ },
+ {
+  "id": "s13",
+  "cat": "LTE",
+  "title": "Diameter S13",
+  "iface": "MME ↔ EIR",
+  "spec": "TS 29.272 §6",
+  "o5gs": "وابسته به نسخه؛ بررسی شود",
+  "items": [
+   [
+    "ME Identity Check",
+    "ECR / ECA",
+    "بررسی IMEI در لیست سیاه/سفید"
+   ]
+  ]
+ },
+ {
+  "id": "gx",
+  "cat": "LTE",
+  "title": "Diameter Gx",
+  "iface": "PCEF (PGW/SMF) ↔ PCRF",
+  "spec": "TS 29.212",
+  "o5gs": "open5gs-smfd ↔ open5gs-pcrfd",
+  "items": [
+   [
+    "CC Initial",
+    "CCR-I / CCA-I",
+    "ایجاد Session و دریافت Policy"
+   ],
+   [
+    "CC Update",
+    "CCR-U / CCA-U",
+    "گزارش Event Trigger"
+   ],
+   [
+    "CC Termination",
+    "CCR-T / CCA-T",
+    ""
+   ],
+   [
+    "Re-Auth",
+    "RAR / RAA",
+    "Push کردن Rule جدید از PCRF (مثلاً Dedicated Bearer برای VoLTE)"
+   ]
+  ]
+ },
+ {
+  "id": "rx",
+  "cat": "LTE",
+  "title": "Diameter Rx",
+  "iface": "P-CSCF (AF) ↔ PCRF",
+  "spec": "TS 29.214",
+  "o5gs": "open5gs-pcrfd",
+  "items": [
+   [
+    "AA",
+    "AAR / AAA",
+    "درخواست QoS برای Media در VoLTE"
+   ],
+   [
+    "Session Termination",
+    "STR / STA",
+    ""
+   ],
+   [
+    "Re-Auth",
+    "RAR / RAA",
+    "گزارش Event به AF"
+   ],
+   [
+    "Abort Session",
+    "ASR / ASA",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "gy",
+  "cat": "LTE",
+  "title": "Diameter Gy (Online Charging)",
+  "iface": "PCEF (PGW/SMF) ↔ OCS",
+  "spec": "TS 32.299 ، RFC 4006",
+  "o5gs": "open5gs-smfd",
+  "items": [
+   [
+    "Credit Control Initial",
+    "CCR-I / CCA-I",
+    "رزرو اولیه Quota"
+   ],
+   [
+    "Credit Control Update",
+    "CCR-U / CCA-U",
+    "گزارش مصرف و Quota جدید"
+   ],
+   [
+    "Credit Control Termination",
+    "CCR-T / CCA-T",
+    ""
+   ],
+   [
+    "Re-Auth",
+    "RAR / RAA",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s6b",
+  "cat": "LTE",
+  "title": "Diameter S6b",
+  "iface": "PGW ↔ 3GPP AAA",
+  "spec": "TS 29.273",
+  "o5gs": "open5gs-smfd (اختیاری)",
+  "items": [
+   [
+    "Authorization",
+    "AAR / AAA",
+    ""
+   ],
+   [
+    "Session Termination",
+    "STR / STA",
+    ""
+   ],
+   [
+    "Abort Session / Re-Auth",
+    "ASR / ASA ، RAR / RAA",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "sgsap",
+  "cat": "LTE",
+  "title": "SGsAP",
+  "iface": "MME ↔ MSC/VLR",
+  "spec": "TS 29.118",
+  "o5gs": "open5gs-mmed (برای CSFB و SMS over SGs)",
+  "items": [
+   [
+    "Location Update",
+    "SGsAP-Location-Update-Request / Accept / Reject",
+    "Combined Attach/TAU"
+   ],
+   [
+    "TMSI Reallocation",
+    "SGsAP-TMSI-Reallocation-Complete",
+    ""
+   ],
+   [
+    "EPS Detach",
+    "SGsAP-EPS-Detach-Indication / Ack",
+    ""
+   ],
+   [
+    "IMSI Detach",
+    "SGsAP-IMSI-Detach-Indication / Ack",
+    ""
+   ],
+   [
+    "Paging",
+    "SGsAP-Paging-Request / Paging-Reject",
+    "MT Call / MT SMS"
+   ],
+   [
+    "Service Request",
+    "SGsAP-Service-Request",
+    ""
+   ],
+   [
+    "Downlink / Uplink Unitdata",
+    "SGsAP-Downlink-Unitdata / Uplink-Unitdata",
+    "SMS"
+   ],
+   [
+    "Release",
+    "SGsAP-Release-Request",
+    ""
+   ],
+   [
+    "Alert",
+    "SGsAP-Alert-Request / Ack / Reject ، UE-Activity-Indication",
+    ""
+   ],
+   [
+    "UE Unreachable",
+    "SGsAP-UE-Unreachable",
+    ""
+   ],
+   [
+    "MM Information",
+    "SGsAP-MM-Information-Request",
+    ""
+   ],
+   [
+    "Reset",
+    "SGsAP-Reset-Indication / Ack",
+    ""
+   ],
+   [
+    "MO CSFB Indication",
+    "SGsAP-MO-CSFB-Indication",
+    ""
+   ],
+   [
+    "Status",
+    "SGsAP-Status",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "sbc",
+  "cat": "LTE",
+  "title": "SBcAP",
+  "iface": "MME ↔ CBC",
+  "spec": "TS 29.168",
+  "o5gs": "open5gs-mmed (پشتیبانی وابسته به نسخه)",
+  "items": [
+   [
+    "Write-Replace Warning",
+    "Write-Replace-Warning-Request / Response",
+    "ETWS / CMAS"
+   ],
+   [
+    "Stop Warning",
+    "Stop-Warning-Request / Response",
+    ""
+   ],
+   [
+    "Warning Indication",
+    "Write-Replace-Warning-Indication / Stop-Warning-Indication",
+    ""
+   ],
+   [
+    "PWS Restart / Failure",
+    "PWS-Restart-Indication / PWS-Failure-Indication",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "5gmm",
+  "cat": "5G",
+  "title": "NAS 5GMM (5G Mobility Management)",
+  "iface": "UE ↔ AMF (N1)",
+  "spec": "TS 24.501 §5",
+  "o5gs": "open5gs-amfd",
+  "items": [
+   [
+    "Registration (Initial)",
+    "Registration Request / Accept / Complete / Reject",
+    "ثبت اولیه؛ شامل Emergency Registration"
+   ],
+   [
+    "Registration (Mobility Update)",
+    "Registration Request (mobility updating)",
+    "تغییر TA خارج از TAI List"
+   ],
+   [
+    "Registration (Periodic)",
+    "Registration Request (periodic)",
+    "T3512"
+   ],
+   [
+    "Deregistration (UE-originating)",
+    "Deregistration Request / Accept (UE originating)",
+    "Normal یا Switch-off"
+   ],
+   [
+    "Deregistration (UE-terminated)",
+    "Deregistration Request / Accept (UE terminated)",
+    "شبکه UE را Deregister می‌کند"
+   ],
+   [
+    "Service Request",
+    "Service Request / Accept / Reject",
+    "برگشت از CM-IDLE"
+   ],
+   [
+    "Paging",
+    "NGAP Paging → Service Request",
+    ""
+   ],
+   [
+    "Notification",
+    "Notification / Notification Response",
+    "برای Non-3GPP access"
+   ],
+   [
+    "Primary Authentication (5G-AKA)",
+    "Authentication Request / Response / Result / Reject / Failure",
+    ""
+   ],
+   [
+    "Primary Authentication (EAP-AKA')",
+    "Authentication Request / Response (EAP) / Result",
+    ""
+   ],
+   [
+    "Security Mode Control",
+    "Security Mode Command / Complete / Reject",
+    "انتخاب NEA/NIA"
+   ],
+   [
+    "Identification",
+    "Identity Request / Response",
+    "SUCI، IMEI، IMEISV"
+   ],
+   [
+    "Generic UE Configuration Update",
+    "Configuration Update Command / Complete",
+    "تغییر 5G-GUTI، TAI List، NSSAI و …"
+   ],
+   [
+    "UL / DL NAS Transport",
+    "UL NAS Transport / DL NAS Transport",
+    "حمل پیام‌های 5GSM، SMS، LPP و UE Policy"
+   ],
+   [
+    "NSSAA",
+    "Network Slice-Specific Authentication Command / Complete / Result",
+    "احراز هویت مخصوص Slice"
+   ],
+   [
+    "Control Plane Service Request",
+    "Control Plane Service Request",
+    "CIoT 5GS"
+   ],
+   [
+    "5GMM Status",
+    "5GMM Status",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "5gsm",
+  "cat": "5G",
+  "title": "NAS 5GSM (5G Session Management)",
+  "iface": "UE ↔ SMF (از طریق AMF)",
+  "spec": "TS 24.501 §6",
+  "o5gs": "open5gs-smfd",
+  "items": [
+   [
+    "PDU Session Establishment",
+    "PDU Session Establishment Request / Accept / Reject",
+    "انتخاب DNN، S-NSSAI، SSC Mode و نوع PDU"
+   ],
+   [
+    "PDU Session Authentication & Authorization",
+    "PDU Session Authentication Command / Complete / Result",
+    "Secondary Authentication با DN-AAA"
+   ],
+   [
+    "PDU Session Modification (UE-requested)",
+    "PDU Session Modification Request / Command / Complete / Reject",
+    ""
+   ],
+   [
+    "PDU Session Modification (Network-requested)",
+    "PDU Session Modification Command / Complete / Command Reject",
+    "تغییر QoS Flow از PCF"
+   ],
+   [
+    "PDU Session Release (UE-requested)",
+    "PDU Session Release Request / Command / Complete / Reject",
+    ""
+   ],
+   [
+    "PDU Session Release (Network-requested)",
+    "PDU Session Release Command / Complete",
+    ""
+   ],
+   [
+    "5GSM Status",
+    "5GSM Status",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "ngap",
+  "cat": "5G",
+  "title": "NGAP",
+  "iface": "gNB ↔ AMF (N2، روی SCTP)",
+  "spec": "TS 38.413",
+  "o5gs": "open5gs-amfd",
+  "items": [
+   [
+    "NG Setup",
+    "NG Setup Request / Response / Failure",
+    "اولین Procedure بعد از SCTP"
+   ],
+   [
+    "RAN Configuration Update",
+    "RAN Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "AMF Configuration Update",
+    "AMF Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "NG Reset",
+    "NG Reset / NG Reset Acknowledge",
+    ""
+   ],
+   [
+    "Error Indication",
+    "Error Indication",
+    ""
+   ],
+   [
+    "Overload Start / Stop",
+    "Overload Start / Overload Stop",
+    ""
+   ],
+   [
+    "AMF Status Indication",
+    "AMF Status Indication",
+    "اعلام از دسترس خارج شدن GUAMI"
+   ],
+   [
+    "AMF CP Relocation Indication",
+    "AMF CP Relocation Indication",
+    ""
+   ],
+   [
+    "Initial UE Message",
+    "Initial UE Message",
+    ""
+   ],
+   [
+    "Uplink / Downlink NAS Transport",
+    "Uplink NAS Transport / Downlink NAS Transport",
+    ""
+   ],
+   [
+    "NAS Non Delivery Indication",
+    "NAS Non Delivery Indication",
+    ""
+   ],
+   [
+    "Reroute NAS Request",
+    "Reroute NAS Request",
+    "AMF Re-allocation"
+   ],
+   [
+    "Initial Context Setup",
+    "Initial Context Setup Request / Response / Failure",
+    ""
+   ],
+   [
+    "UE Context Release",
+    "UE Context Release Request / Command / Complete",
+    "AN Release"
+   ],
+   [
+    "UE Context Modification",
+    "UE Context Modification Request / Response / Failure",
+    ""
+   ],
+   [
+    "UE Context Suspend / Resume",
+    "UE Context Suspend / Resume Request / Response",
+    "CIoT"
+   ],
+   [
+    "UE Radio Capability Info Indication",
+    "UE Radio Capability Info Indication",
+    ""
+   ],
+   [
+    "UE Radio Capability Check",
+    "UE Radio Capability Check Request / Response",
+    "IMS Voice"
+   ],
+   [
+    "UE Radio Capability ID Mapping",
+    "UE Radio Capability ID Mapping Request / Response",
+    ""
+   ],
+   [
+    "PDU Session Resource Setup",
+    "PDU Session Resource Setup Request / Response",
+    ""
+   ],
+   [
+    "PDU Session Resource Modify",
+    "PDU Session Resource Modify Request / Response",
+    ""
+   ],
+   [
+    "PDU Session Resource Modify Indication",
+    "PDU Session Resource Modify Indication / Confirm",
+    "از سمت gNB"
+   ],
+   [
+    "PDU Session Resource Release",
+    "PDU Session Resource Release Command / Response",
+    ""
+   ],
+   [
+    "PDU Session Resource Notify",
+    "PDU Session Resource Notify",
+    "مثلاً QoS Flow Notification Control"
+   ],
+   [
+    "Handover Preparation",
+    "Handover Required / Handover Command / Preparation Failure",
+    "N2 Handover، سمت gNB مبدأ"
+   ],
+   [
+    "Handover Resource Allocation",
+    "Handover Request / Request Ack / Failure",
+    "سمت gNB مقصد"
+   ],
+   [
+    "Handover Notification",
+    "Handover Notify",
+    ""
+   ],
+   [
+    "Handover Success",
+    "Handover Success",
+    "Conditional Handover (CHO)"
+   ],
+   [
+    "Path Switch Request",
+    "Path Switch Request / Ack / Failure",
+    "بعد از Xn Handover"
+   ],
+   [
+    "Handover Cancel",
+    "Handover Cancel / Cancel Ack",
+    ""
+   ],
+   [
+    "RAN Status Transfer",
+    "Uplink RAN Status Transfer / Downlink RAN Status Transfer",
+    ""
+   ],
+   [
+    "Paging",
+    "Paging",
+    ""
+   ],
+   [
+    "RRC Inactive Transition Report",
+    "RRC Inactive Transition Report",
+    ""
+   ],
+   [
+    "Location Reporting",
+    "Location Reporting Control / Location Report / Failure Indication",
+    ""
+   ],
+   [
+    "Trace",
+    "Trace Start / Trace Failure Indication / Deactivate Trace / Cell Traffic Trace",
+    ""
+   ],
+   [
+    "Write-Replace Warning",
+    "Write-Replace Warning Request / Response",
+    "PWS"
+   ],
+   [
+    "PWS Cancel",
+    "PWS Cancel Request / Response",
+    ""
+   ],
+   [
+    "PWS Restart / Failure Indication",
+    "PWS Restart Indication / PWS Failure Indication",
+    ""
+   ],
+   [
+    "RAN Configuration Transfer",
+    "Uplink / Downlink RAN Configuration Transfer",
+    "SON، تبادل آدرس Xn"
+   ],
+   [
+    "NRPPa Transport",
+    "UE / Non-UE Associated NRPPa Transport (UL/DL)",
+    "موقعیت‌یابی"
+   ],
+   [
+    "Secondary RAT Data Usage Report",
+    "Secondary RAT Data Usage Report",
+    ""
+   ],
+   [
+    "Retrieve UE Information",
+    "Retrieve UE Information / UE Information Transfer",
+    ""
+   ],
+   [
+    "UE TNLA Binding Release",
+    "UE TNLA Binding Release Request",
+    ""
+   ],
+   [
+    "Connection Establishment Indication",
+    "Connection Establishment Indication",
+    ""
+   ],
+   [
+    "Uplink RIM Information Transfer",
+    "Uplink / Downlink RIM Information Transfer",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "xnap",
+  "cat": "5G",
+  "title": "XnAP",
+  "iface": "gNB ↔ gNB / ng-eNB",
+  "spec": "TS 38.423",
+  "o5gs": "مستقیم درگیر نیست؛ اثر آن در Core از طریق Path Switch دیده می‌شود",
+  "items": [
+   [
+    "Xn Setup",
+    "Xn Setup Request / Response / Failure",
+    ""
+   ],
+   [
+    "NG-RAN Node Configuration Update",
+    "NG-RAN Node Configuration Update / Ack / Failure",
+    ""
+   ],
+   [
+    "Handover Preparation",
+    "Handover Request / Request Ack / Preparation Failure",
+    ""
+   ],
+   [
+    "SN Status Transfer",
+    "SN Status Transfer",
+    ""
+   ],
+   [
+    "UE Context Release",
+    "UE Context Release",
+    ""
+   ],
+   [
+    "Handover Cancel",
+    "Handover Cancel",
+    ""
+   ],
+   [
+    "Retrieve UE Context",
+    "Retrieve UE Context Request / Response / Failure",
+    "RRC Inactive"
+   ],
+   [
+    "RAN Paging",
+    "RAN Paging",
+    "RRC Inactive"
+   ],
+   [
+    "S-Node Addition / Modification / Release / Change",
+    "S-Node Addition Request …",
+    "Dual Connectivity"
+   ],
+   [
+    "Xn Removal / Reset / Error Indication",
+    "Xn Removal / Reset / Error Indication",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "nrf",
+  "cat": "5G",
+  "title": "SBI: NRF",
+  "iface": "همه NFها ↔ NRF (HTTP/2)",
+  "spec": "TS 29.510",
+  "o5gs": "open5gs-nrfd",
+  "items": [
+   [
+    "NFRegister",
+    "PUT /nnrf-nfm/v1/nf-instances/{id}",
+    "ثبت NF Profile"
+   ],
+   [
+    "NFUpdate (Heartbeat)",
+    "PATCH /nf-instances/{id}",
+    "Heartbeat دوره‌ای"
+   ],
+   [
+    "NFDeregister",
+    "DELETE /nf-instances/{id}",
+    ""
+   ],
+   [
+    "NFStatusSubscribe / Unsubscribe",
+    "POST/DELETE /subscriptions",
+    ""
+   ],
+   [
+    "NFStatusNotify",
+    "POST {callback}",
+    "اعلام ثبت/حذف/تغییر NF"
+   ],
+   [
+    "NFListRetrieval / NFProfileRetrieval",
+    "GET /nf-instances",
+    ""
+   ],
+   [
+    "NFDiscover",
+    "GET /nnrf-disc/v1/nf-instances?target-nf-type=…",
+    ""
+   ],
+   [
+    "AccessToken Request",
+    "POST /oauth2/token",
+    "OAuth2 بین NFها"
+   ]
+  ]
+ },
+ {
+  "id": "amf-sbi",
+  "cat": "5G",
+  "title": "SBI: AMF (Namf)",
+  "iface": "SMF، AUSF، LMF، NEF ↔ AMF",
+  "spec": "TS 29.518",
+  "o5gs": "open5gs-amfd",
+  "items": [
+   [
+    "Namf_Communication_N1N2MessageTransfer",
+    "POST /ue-contexts/{id}/n1-n2-messages",
+    "SMF برای ارسال پیام N1/N2 (مثلاً PDU Session Accept)، و آغاز Paging"
+   ],
+   [
+    "Namf_Communication_N1N2TransferFailureNotification",
+    "POST {callback}",
+    ""
+   ],
+   [
+    "Namf_Communication_N1N2MessageSubscribe / Unsubscribe",
+    "",
+    ""
+   ],
+   [
+    "Namf_Communication_N1MessageNotify / N2InfoNotify",
+    "",
+    ""
+   ],
+   [
+    "Namf_Communication_NonUeN2MessageTransfer",
+    "",
+    "PWS و NRPPa"
+   ],
+   [
+    "Namf_Communication_UEContextTransfer",
+    "POST /ue-contexts/{id}/transfer",
+    "Registration با تغییر AMF"
+   ],
+   [
+    "Namf_Communication_RegistrationStatusUpdate",
+    "POST /ue-contexts/{id}/transfer-update",
+    ""
+   ],
+   [
+    "Namf_Communication_CreateUEContext / ReleaseUEContext",
+    "PUT/POST /ue-contexts/{id}",
+    "N2 Handover با تغییر AMF"
+   ],
+   [
+    "Namf_Communication_AMFStatusChangeSubscribe / Notify",
+    "",
+    ""
+   ],
+   [
+    "Namf_EventExposure_Subscribe / Notify",
+    "",
+    "مکان، Reachability و …"
+   ],
+   [
+    "Namf_MT_EnableUEReachability / ProvideDomainSelectionInfo",
+    "",
+    ""
+   ],
+   [
+    "Namf_Location_ProvidePositioningInfo / ProvideLocationInfo",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "smf-sbi",
+  "cat": "5G",
+  "title": "SBI: SMF (Nsmf)",
+  "iface": "AMF، V-SMF، NEF ↔ SMF",
+  "spec": "TS 29.502 ، 29.508",
+  "o5gs": "open5gs-smfd",
+  "items": [
+   [
+    "Nsmf_PDUSession_CreateSMContext",
+    "POST /nsmf-pdusession/v1/sm-contexts",
+    "شروع PDU Session"
+   ],
+   [
+    "Nsmf_PDUSession_UpdateSMContext",
+    "POST /sm-contexts/{ref}/modify",
+    "انتقال N2 SM Info، Activation/Deactivation در Idle، Handover"
+   ],
+   [
+    "Nsmf_PDUSession_ReleaseSMContext",
+    "POST /sm-contexts/{ref}/release",
+    ""
+   ],
+   [
+    "Nsmf_PDUSession_RetrieveSMContext",
+    "POST /sm-contexts/{ref}/retrieve",
+    "Interworking با EPS"
+   ],
+   [
+    "Nsmf_PDUSession_SMContextStatusNotify",
+    "POST {callback}",
+    ""
+   ],
+   [
+    "Nsmf_PDUSession_Create / Update / Release",
+    "POST /pdu-sessions …",
+    "Home-Routed Roaming (V-SMF ↔ H-SMF)"
+   ],
+   [
+    "Nsmf_PDUSession_StatusNotify",
+    "",
+    ""
+   ],
+   [
+    "Nsmf_EventExposure_Subscribe / Notify",
+    "",
+    ""
+   ],
+   [
+    "Nsmf_NIDD_Delivery",
+    "",
+    "CIoT"
+   ]
+  ]
+ },
+ {
+  "id": "ausf-sbi",
+  "cat": "5G",
+  "title": "SBI: AUSF (Nausf)",
+  "iface": "AMF ↔ AUSF",
+  "spec": "TS 29.509",
+  "o5gs": "open5gs-ausfd",
+  "items": [
+   [
+    "Nausf_UEAuthentication_Authenticate",
+    "POST /ue-authentications",
+    "شروع 5G-AKA یا EAP-AKA'"
+   ],
+   [
+    "5G-AKA Confirmation",
+    "PUT /ue-authentications/{id}/5g-aka-confirmation",
+    "تایید RES*"
+   ],
+   [
+    "EAP Session",
+    "POST /ue-authentications/{id}/eap-session",
+    ""
+   ],
+   [
+    "Nausf_UEAuthentication_Deregister",
+    "DELETE",
+    ""
+   ],
+   [
+    "Nausf_SoRProtection / UPUProtection",
+    "",
+    "Steering of Roaming و UE Parameters Update"
+   ]
+  ]
+ },
+ {
+  "id": "udm-sbi",
+  "cat": "5G",
+  "title": "SBI: UDM (Nudm)",
+  "iface": "AMF، SMF، AUSF، SMSF ↔ UDM",
+  "spec": "TS 29.503",
+  "o5gs": "open5gs-udmd",
+  "items": [
+   [
+    "Nudm_UEAuthentication_Get",
+    "POST /{supi}/security-information/generate-auth-data",
+    "تولید Auth Vector و Deconceal کردن SUCI"
+   ],
+   [
+    "Nudm_UEAuthentication_ResultConfirmation",
+    "POST /{supi}/auth-events",
+    ""
+   ],
+   [
+    "Nudm_UECM_Registration (AMF)",
+    "PUT /{ueId}/registrations/amf-3gpp-access",
+    ""
+   ],
+   [
+    "Nudm_UECM_Registration (SMF)",
+    "PUT /{ueId}/registrations/smf-registrations/{pduSessionId}",
+    ""
+   ],
+   [
+    "Nudm_UECM_Deregistration / DeregistrationNotification",
+    "",
+    "حذف AMF قبلی (Purge)"
+   ],
+   [
+    "Nudm_UECM_Get / Update",
+    "",
+    ""
+   ],
+   [
+    "Nudm_SDM_Get",
+    "GET /{supi}/am-data ، smf-select-data ، sm-data ، nssai ، ue-context-in-smf-data",
+    "دریافت Subscription"
+   ],
+   [
+    "Nudm_SDM_Subscribe / Unsubscribe / Notification",
+    "",
+    ""
+   ],
+   [
+    "Nudm_SDM_Info / Acknowledge",
+    "",
+    "SoR / UPU"
+   ],
+   [
+    "Nudm_EventExposure / Nudm_ParameterProvision",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "udr-sbi",
+  "cat": "5G",
+  "title": "SBI: UDR (Nudr)",
+  "iface": "UDM، PCF، NEF ↔ UDR",
+  "spec": "TS 29.504 ، 29.505 ، 29.519",
+  "o5gs": "open5gs-udrd (MongoDB)",
+  "items": [
+   [
+    "Query Subscription Data",
+    "GET /subscription-data/{ueId}/…",
+    "authentication-data ، provisioned-data ، context-data"
+   ],
+   [
+    "Update Authentication Subscription (SQN)",
+    "PATCH /subscription-data/{ueId}/authentication-data/authentication-subscription",
+    ""
+   ],
+   [
+    "Create / Delete Context Data",
+    "PUT/DELETE /context-data/amf-3gpp-access ، smf-registrations",
+    ""
+   ],
+   [
+    "Query Policy Data",
+    "GET /policy-data/ues/{ueId}/am-data ، sm-data",
+    ""
+   ],
+   [
+    "Application / Exposure Data",
+    "/application-data ، /exposure-data",
+    ""
+   ],
+   [
+    "Subscribe / Notify",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "pcf-sbi",
+  "cat": "5G",
+  "title": "SBI: PCF (Npcf)",
+  "iface": "AMF، SMF، AF/NEF ↔ PCF",
+  "spec": "TS 29.507 ، 29.512 ، 29.514 ، 29.525",
+  "o5gs": "open5gs-pcfd",
+  "items": [
+   [
+    "Npcf_AMPolicyControl_Create / Update / Delete",
+    "POST/POST/DELETE /policies",
+    "AM Policy Association"
+   ],
+   [
+    "Npcf_AMPolicyControl_UpdateNotify",
+    "",
+    ""
+   ],
+   [
+    "Npcf_SMPolicyControl_Create",
+    "POST /sm-policies",
+    "SM Policy Association در PDU Session Establishment"
+   ],
+   [
+    "Npcf_SMPolicyControl_Update / Delete",
+    "POST /sm-policies/{id}/update ، /delete",
+    ""
+   ],
+   [
+    "Npcf_SMPolicyControl_UpdateNotify",
+    "POST {callback}/update",
+    "تغییر PCC Rule از سمت PCF"
+   ],
+   [
+    "Npcf_PolicyAuthorization_Create / Update / Delete",
+    "POST /app-sessions",
+    "معادل Rx در 5G (VoNR با IMS)"
+   ],
+   [
+    "Npcf_PolicyAuthorization_Notify / Subscribe",
+    "",
+    ""
+   ],
+   [
+    "Npcf_UEPolicyControl_Create / Update / Delete",
+    "",
+    "URSP"
+   ],
+   [
+    "Npcf_BDTPolicyControl / EventExposure",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "nssf-sbi",
+  "cat": "5G",
+  "title": "SBI: NSSF (Nnssf)",
+  "iface": "AMF ↔ NSSF",
+  "spec": "TS 29.531",
+  "o5gs": "open5gs-nssfd",
+  "items": [
+   [
+    "Nnssf_NSSelection_Get (Registration)",
+    "GET /network-slice-information",
+    "تعیین Allowed NSSAI"
+   ],
+   [
+    "Nnssf_NSSelection_Get (PDU Session)",
+    "GET /network-slice-information",
+    "انتخاب NRF/NSI برای Slice"
+   ],
+   [
+    "Nnssf_NSSAIAvailability_Update / Subscribe / Notify / Delete",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "bsf-sbi",
+  "cat": "5G",
+  "title": "SBI: BSF (Nbsf)",
+  "iface": "PCF، AF ↔ BSF",
+  "spec": "TS 29.521",
+  "o5gs": "open5gs-bsfd",
+  "items": [
+   [
+    "Nbsf_Management_Register",
+    "POST /pcfBindings",
+    ""
+   ],
+   [
+    "Nbsf_Management_Deregister",
+    "DELETE /pcfBindings/{id}",
+    ""
+   ],
+   [
+    "Nbsf_Management_Discovery",
+    "GET /pcfBindings?ipv4Addr=…",
+    "پیدا کردن PCF برای یک Session"
+   ],
+   [
+    "Nbsf_Management_Update",
+    "PATCH",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "scp-sepp",
+  "cat": "5G",
+  "title": "SBI: SCP و SEPP",
+  "iface": "NF ↔ SCP ، SEPP ↔ SEPP (N32)",
+  "spec": "TS 29.500 ، 29.573",
+  "o5gs": "open5gs-scpd ، open5gs-seppd",
+  "items": [
+   [
+    "Indirect Communication (Model C/D)",
+    "3gpp-Sbi-Target-apiRoot و Header‌های 3gpp-Sbi-Discovery-*",
+    "Routing و Delegated Discovery از طریق SCP"
+   ],
+   [
+    "N32-c Handshake",
+    "POST /n32c-handshake/v1/exchange-capability",
+    "تبادل Capability بین SEPPها"
+   ],
+   [
+    "N32-f Message Forwarding",
+    "",
+    "ارسال پیام SBI بین شبکه‌ها در Roaming"
+   ],
+   [
+    "N32-c Termination",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "other-sbi",
+  "cat": "5G",
+  "title": "SBI: سایر NFها",
+  "iface": "",
+  "spec": "",
+  "o5gs": "اغلب این‌ها در Open5GS وجود ندارند و باید Mock شوند",
+  "items": [
+   [
+    "Nchf_ConvergedCharging_Create / Update / Release / Notify",
+    "TS 32.291",
+    "Charging در 5G (CHF)"
+   ],
+   [
+    "N5g-eir_EquipmentIdentityCheck_Get",
+    "TS 29.511",
+    "بررسی PEI"
+   ],
+   [
+    "Nsmsf_SMService_Activate / Deactivate / UplinkSMS",
+    "TS 29.540",
+    "SMS over NAS"
+   ],
+   [
+    "Nnef_EventExposure / TrafficInfluence / PFDManagement",
+    "TS 29.522",
+    ""
+   ],
+   [
+    "Nnwdaf_EventsSubscription / AnalyticsInfo",
+    "TS 29.520",
+    ""
+   ],
+   [
+    "Nlmf_Location_DetermineLocation",
+    "TS 29.572",
+    ""
+   ],
+   [
+    "Ngmlc / Nudsf / Nnssaaf",
+    "TS 29.515 ، 29.598 ، 29.526",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "pfcp",
+  "cat": "COMMON",
+  "title": "PFCP (CUPS)",
+  "iface": "SGW-C ↔ SGW-U (Sxa) ، PGW-C/SMF ↔ PGW-U/UPF (Sxb / N4)",
+  "spec": "TS 29.244",
+  "o5gs": "open5gs-sgwcd ↔ open5gs-sgwud ، open5gs-smfd ↔ open5gs-upfd",
+  "items": [
+   [
+    "Heartbeat",
+    "Heartbeat Request / Response",
+    "تشخیص Restart با Recovery Time Stamp"
+   ],
+   [
+    "Association Setup",
+    "PFCP Association Setup Request / Response",
+    ""
+   ],
+   [
+    "Association Update",
+    "PFCP Association Update Request / Response",
+    ""
+   ],
+   [
+    "Association Release",
+    "PFCP Association Release Request / Response",
+    ""
+   ],
+   [
+    "PFD Management",
+    "PFCP PFD Management Request / Response",
+    ""
+   ],
+   [
+    "Node Report",
+    "PFCP Node Report Request / Response",
+    "مثلاً User Plane Path Failure"
+   ],
+   [
+    "Session Establishment",
+    "PFCP Session Establishment Request / Response",
+    "ساخت PDR / FAR / QER / URR / BAR"
+   ],
+   [
+    "Session Modification",
+    "PFCP Session Modification Request / Response",
+    "تغییر F-TEID، Buffering در Idle، Handover"
+   ],
+   [
+    "Session Deletion",
+    "PFCP Session Deletion Request / Response",
+    ""
+   ],
+   [
+    "Session Report",
+    "PFCP Session Report Request / Response",
+    "Downlink Data Report (Paging)، Usage Report، Error Indication Report"
+   ],
+   [
+    "Session Set Deletion",
+    "PFCP Session Set Deletion Request / Response",
+    "بعد از Failure یک Node"
+   ],
+   [
+    "Version Not Supported",
+    "Version Not Supported Response",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "gtpu",
+  "cat": "COMMON",
+  "title": "GTP-U",
+  "iface": "eNB ↔ SGW-U (S1-U) ، SGW-U ↔ PGW-U (S5-U) ، gNB ↔ UPF (N3) ، UPF ↔ UPF (N9)",
+  "spec": "TS 29.281 ، 38.415",
+  "o5gs": "open5gs-sgwud ، open5gs-upfd",
+  "items": [
+   [
+    "G-PDU",
+    "T-PDU داخل GTP-U",
+    "انتقال داده کاربر"
+   ],
+   [
+    "Echo",
+    "Echo Request / Response",
+    ""
+   ],
+   [
+    "Error Indication",
+    "Error Indication",
+    "TEID نامعتبر"
+   ],
+   [
+    "End Marker",
+    "End Marker",
+    "پایان مسیر قبلی در Handover"
+   ],
+   [
+    "Supported Extension Headers",
+    "Supported Extension Headers Notification",
+    ""
+   ],
+   [
+    "PDU Session Container",
+    "Extension Header (QFI، RQI)",
+    "مخصوص N3/N9 در 5G"
+   ]
+  ]
+ },
+ {
+  "id": "n26",
+  "cat": "COMMON",
+  "title": "Interworking 4G/5G (N26)",
+  "iface": "MME ↔ AMF",
+  "spec": "TS 29.274 ، 23.502 §4.11",
+  "o5gs": "open5gs-mmed و open5gs-amfd (پشتیبانی N26 وابسته به نسخه است؛ بررسی شود)",
+  "items": [
+   [
+    "Forward Relocation (5GS ↔ EPS)",
+    "Forward Relocation Request / Response / Complete Notification",
+    "Handover بین سیستمی"
+   ],
+   [
+    "Context Transfer (Idle mobility)",
+    "Context Request / Response / Acknowledge",
+    "Registration / TAU بین سیستمی"
+   ],
+   [
+    "Identification",
+    "Identification Request / Response",
+    ""
+   ],
+   [
+    "Relocation Cancel",
+    "Relocation Cancel Request / Response",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "flow-lte",
+  "cat": "FLOW",
+  "title": "Call Flowهای End-to-End در EPS",
+  "iface": "UE / eNB / MME / SGW / PGW / HSS / PCRF",
+  "spec": "TS 23.401 ، 23.272 ، 23.216",
+  "o5gs": "ترکیبی از Procedureهای بالا؛ مناسب برای سناریوهای تست End-to-End",
+  "items": [
+   [
+    "E-UTRAN Initial Attach",
+    "Attach + AIR + SMC + ULR + Create Session + ICS + Modify Bearer",
+    "23.401 §5.3.2"
+   ],
+   [
+    "UE-initiated Detach",
+    "Detach + Delete Session + PUR (اختیاری)",
+    "§5.3.8.2"
+   ],
+   [
+    "MME-initiated Detach",
+    "",
+    ""
+   ],
+   [
+    "HSS-initiated Detach",
+    "CLR + Detach",
+    "§5.3.8.4"
+   ],
+   [
+    "Tracking Area Update (بدون تغییر SGW)",
+    "",
+    "§5.3.3.2"
+   ],
+   [
+    "Tracking Area Update (با تغییر MME/SGW)",
+    "Context Request + Create Session + ULR + CLR",
+    "§5.3.3.1"
+   ],
+   [
+    "UE-triggered Service Request",
+    "Service Request + ICS + Modify Bearer",
+    "§5.3.4.1"
+   ],
+   [
+    "Network-triggered Service Request",
+    "DDN + Paging + Service Request",
+    "§5.3.4.3"
+   ],
+   [
+    "S1 Release",
+    "UE Context Release + Release Access Bearers",
+    "§5.3.5"
+   ],
+   [
+    "X2 Handover (بدون تغییر SGW)",
+    "Path Switch + Modify Bearer",
+    "§5.5.1.1.2"
+   ],
+   [
+    "X2 Handover (با تغییر SGW)",
+    "Path Switch + Create Session",
+    "§5.5.1.1.3"
+   ],
+   [
+    "S1 Handover",
+    "Handover Required/Request/Command/Notify + Indirect Forwarding",
+    "§5.5.1.2"
+   ],
+   [
+    "S1 Handover با تغییر MME",
+    "Forward Relocation روی S10",
+    "§5.5.1.2.2"
+   ],
+   [
+    "Inter-RAT Handover (E-UTRAN ↔ UTRAN/GERAN)",
+    "روی S3",
+    "§5.5.2"
+   ],
+   [
+    "Dedicated Bearer Activation (Network)",
+    "RAR (Gx) + Create Bearer + E-RAB Setup",
+    "§5.4.1"
+   ],
+   [
+    "Bearer Modification با/بدون تغییر QoS",
+    "Update Bearer + E-RAB Modify",
+    "§5.4.2 ، §5.4.3"
+   ],
+   [
+    "Dedicated Bearer Deactivation",
+    "Delete Bearer + E-RAB Release",
+    "§5.4.4"
+   ],
+   [
+    "UE-requested Bearer Resource Modification",
+    "Bearer Resource Command",
+    "§5.4.5"
+   ],
+   [
+    "UE-requested PDN Connectivity",
+    "",
+    "§5.10.2"
+   ],
+   [
+    "PDN Disconnection",
+    "",
+    "§5.10.3"
+   ],
+   [
+    "HSS-initiated Subscribed QoS Modification",
+    "IDR + Modify Bearer Command",
+    "§5.3.9.2"
+   ],
+   [
+    "Emergency Attach / Emergency PDN",
+    "",
+    ""
+   ],
+   [
+    "ISR Activation / Deactivation",
+    "",
+    ""
+   ],
+   [
+    "CS Fallback (MO / MT)",
+    "Extended Service Request + SGsAP",
+    "23.272"
+   ],
+   [
+    "SMS over SGs (MO / MT)",
+    "Uplink/Downlink NAS Transport + SGsAP Unitdata",
+    "23.272"
+   ],
+   [
+    "VoLTE: IMS Registration و Call Setup",
+    "PDN IMS + Rx + Gx + Dedicated Bearer QCI1",
+    "23.228"
+   ],
+   [
+    "SRVCC",
+    "Sv interface",
+    "23.216"
+   ],
+   [
+    "EN-DC (NSA Option 3x)",
+    "SgNB Addition + E-RAB Modification Indication + Modify Bearer",
+    "37.340"
+   ],
+   [
+    "PWS (ETWS / CMAS)",
+    "SBcAP + S1AP Write-Replace Warning",
+    "23.041"
+   ],
+   [
+    "CIoT EPS Optimization (CP/UP)",
+    "Control Plane Service Request + ESM Data Transport",
+    "§5.3.4B"
+   ],
+   [
+    "PSM و eDRX",
+    "پارامترهای T3324/T3412 در Attach/TAU",
+    "§4.3.22"
+   ],
+   [
+    "MME / SGW / PGW Restart Handling",
+    "Echo + Recovery IE + PFCP Heartbeat",
+    "23.007"
+   ]
+  ]
+ },
+ {
+  "id": "flow-5g",
+  "cat": "FLOW",
+  "title": "Call Flowهای End-to-End در 5GS",
+  "iface": "UE / gNB / AMF / SMF / UPF / AUSF / UDM / UDR / PCF / NRF / NSSF",
+  "spec": "TS 23.502 ، 23.501",
+  "o5gs": "ترکیبی از Procedureهای بالا؛ مناسب برای سناریوهای تست End-to-End",
+  "items": [
+   [
+    "NF Registration و Discovery",
+    "NFRegister + Heartbeat + NFDiscover",
+    "پیش‌نیاز همه سناریوها"
+   ],
+   [
+    "Initial Registration",
+    "Registration + AUSF/UDM Auth + SMC + UECM + SDM + AM Policy + ICS",
+    "23.502 §4.2.2.2"
+   ],
+   [
+    "Registration با تغییر AMF",
+    "UEContextTransfer + RegistrationStatusUpdate",
+    "§4.2.2.2.2"
+   ],
+   [
+    "Mobility / Periodic Registration Update",
+    "",
+    "§4.2.2.2"
+   ],
+   [
+    "Emergency Registration",
+    "",
+    ""
+   ],
+   [
+    "UE-initiated Deregistration",
+    "Deregistration + ReleaseSMContext + UECM Dereg",
+    "§4.2.2.3.2"
+   ],
+   [
+    "Network-initiated Deregistration (AMF / UDM)",
+    "",
+    "§4.2.2.3.3"
+   ],
+   [
+    "UE Configuration Update",
+    "Configuration Update Command",
+    "§4.2.4"
+   ],
+   [
+    "AN Release",
+    "UE Context Release + UpdateSMContext (Deactivate)",
+    "§4.2.6"
+   ],
+   [
+    "UE-triggered Service Request",
+    "Service Request + UpdateSMContext + ICS",
+    "§4.2.3.2"
+   ],
+   [
+    "Network-triggered Service Request",
+    "PFCP Session Report + N1N2MessageTransfer + Paging",
+    "§4.2.3.3"
+   ],
+   [
+    "PDU Session Establishment (Non-roaming)",
+    "CreateSMContext + SM Policy + PFCP Establishment + N1N2 + Resource Setup",
+    "§4.3.2.2.1"
+   ],
+   [
+    "PDU Session Establishment (Home-routed)",
+    "V-SMF ↔ H-SMF از طریق SEPP",
+    "§4.3.2.2.2"
+   ],
+   [
+    "PDU Session Modification (UE / Network)",
+    "",
+    "§4.3.3"
+   ],
+   [
+    "PDU Session Release (UE / Network)",
+    "",
+    "§4.3.4"
+   ],
+   [
+    "Secondary Authentication (DN-AAA)",
+    "",
+    "§4.3.2.3"
+   ],
+   [
+    "SSC Mode 2 / 3",
+    "",
+    "§4.3.5"
+   ],
+   [
+    "UL CL / Branching Point / I-SMF",
+    "",
+    "§4.3.5 ، §4.23"
+   ],
+   [
+    "Xn Handover (بدون / با تغییر UPF)",
+    "Path Switch + UpdateSMContext + PFCP Modification",
+    "§4.9.1.2"
+   ],
+   [
+    "N2 Handover (Intra-AMF)",
+    "Handover Required/Request/Command/Notify",
+    "§4.9.1.3"
+   ],
+   [
+    "N2 Handover (Inter-AMF)",
+    "CreateUEContext",
+    "§4.9.1.3"
+   ],
+   [
+    "Handover 5GS ↔ EPS با N26",
+    "Forward Relocation",
+    "§4.11.1.2"
+   ],
+   [
+    "Idle Mobility 5GS ↔ EPS",
+    "Registration/TAU + Context Transfer",
+    "§4.11.1.3"
+   ],
+   [
+    "Interworking بدون N26",
+    "",
+    "§4.11.2"
+   ],
+   [
+    "Network Slice Selection",
+    "NSSF + Allowed NSSAI",
+    "§4.2.2.2"
+   ],
+   [
+    "NSSAA",
+    "",
+    "§4.2.9"
+   ],
+   [
+    "UE Policy Delivery (URSP)",
+    "Npcf_UEPolicyControl + N1N2 Transfer",
+    "§4.2.4.3"
+   ],
+   [
+    "IMS Voice over NR (VoNR)",
+    "PolicyAuthorization + QoS Flow 5QI=1",
+    "23.228"
+   ],
+   [
+    "EPS Fallback برای Voice",
+    "",
+    "§4.13.6.1"
+   ],
+   [
+    "SMS over NAS",
+    "SMSF + UL/DL NAS Transport",
+    "§4.13.3"
+   ],
+   [
+    "Location Services (LCS)",
+    "AMF + LMF + NRPPa",
+    "23.273"
+   ],
+   [
+    "Steering of Roaming / UPU",
+    "",
+    "23.122"
+   ],
+   [
+    "Roaming با SEPP (N32)",
+    "",
+    "§4.2.2 ، 33.501"
+   ],
+   [
+    "RRC Inactive و RAN Paging",
+    "",
+    "§4.8"
+   ],
+   [
+    "Non-3GPP Access (N3IWF)",
+    "",
+    "§4.12 — در Open5GS پشتیبانی نمی‌شود"
+   ],
+   [
+    "CIoT 5GS Optimization",
+    "",
+    "§4.24"
+   ],
+   [
+    "NF Restart / Failure Handling",
+    "NRF Heartbeat + PFCP Heartbeat + Session Set Deletion",
+    "23.527"
+   ]
+  ]
+ }
+]
